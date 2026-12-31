@@ -62,10 +62,12 @@ import com.example.data.AiRepository
 import com.example.data.NotesRepository
 import com.example.data.PreferencesRepository
 import com.example.data.StudyDocsRepository
+import com.example.data.docs.CanvasStorageManager
 import com.example.data.docs.DocumentStorageManager
 import com.example.data.model.NotesViewMode
 import com.example.data.model.ThemeMode
 import com.example.ui.AppTab
+import com.example.ui.CanvasViewModel
 import com.example.ui.MidadViewModel
 import com.example.ui.UiState
 import com.example.ui.screens.AccountScreen
@@ -76,6 +78,7 @@ import com.example.ui.screens.DocumentsScreen
 import com.example.ui.screens.NoteEditorScreen
 import com.example.ui.screens.NotebooksScreen
 import com.example.ui.screens.NotesScreen
+import com.example.ui.screens.canvas.CanvasNotebookScreen
 import com.example.ui.theme.MidadTheme
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
@@ -198,9 +201,29 @@ private fun MidadAuthenticatedApp(
     val isImportingDoc by viewModel.isImportingDoc.collectAsStateWithLifecycle()
     val studyAiState by viewModel.studyAiState.collectAsStateWithLifecycle()
 
+    val canvasViewModel: CanvasViewModel = viewModel(
+        key = "canvas_$currentUserId",
+        factory = viewModelFactory {
+            initializer {
+                val app = checkNotNull(this[APPLICATION_KEY]) {
+                    "APPLICATION_KEY missing from CreationExtras"
+                }
+                CanvasViewModel(CanvasStorageManager(app.applicationContext))
+            }
+        }
+    )
+
+    val canvasNotebooks by canvasViewModel.notebooks.collectAsStateWithLifecycle()
+    val activeCanvasNotebook by canvasViewModel.activeNotebook.collectAsStateWithLifecycle()
+
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(viewModel) {
         viewModel.snackbarEvents.collect { msg ->
+            snackbarHostState.showSnackbar(msg)
+        }
+    }
+    LaunchedEffect(canvasViewModel) {
+        canvasViewModel.events.collect { msg ->
             snackbarHostState.showSnackbar(msg)
         }
     }
@@ -210,6 +233,29 @@ private fun MidadAuthenticatedApp(
     val allDocuments = (documentsState as? UiState.Success)?.data.orEmpty()
     val activeNote = activeNoteId?.let { id -> allNotes.firstOrNull { it.id == id } }
     val activeDocument = activeDocumentId?.let { id -> allDocuments.firstOrNull { it.id == id } }
+
+    activeCanvasNotebook?.let { canvasNb ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            CanvasNotebookScreen(
+                initialNotebook = canvasNb,
+                renderPdfPage = canvasViewModel::renderPdfPage,
+                copyPhotoFromUri = canvasViewModel::copyPhotoFromUri,
+                loadImageBitmap = canvasViewModel::loadImageBitmap,
+                onSaveNotebook = canvasViewModel::saveNotebook,
+                onExportPng = canvasViewModel::exportPagePng,
+                onExportPdf = canvasViewModel::exportNotebookPdf,
+                onBack = canvasViewModel::closeNotebook
+            )
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(androidx.compose.ui.Alignment.BottomCenter)
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(bottom = 86.dp)
+            )
+        }
+        return
+    }
 
     if (activeNote != null) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -260,7 +306,11 @@ private fun MidadAuthenticatedApp(
                 onRunQuiz = viewModel::runGenerateQuiz,
                 onRunCustomPrompt = viewModel::runCustomStudyPrompt,
                 onRunOcrPdfPage = viewModel::runOcrPdfPage,
-                onResetAiState = viewModel::resetStudyAiState
+                onResetAiState = viewModel::resetStudyAiState,
+                onAnnotatePdf = {
+                    val raw = viewModel.getPdfRawFile(activeDocument)
+                    canvasViewModel.openRawPdfInCanvas(raw, activeDocument.title)
+                }
             )
             SnackbarHost(
                 hostState = snackbarHostState,
@@ -423,7 +473,13 @@ private fun MidadAuthenticatedApp(
                             onCreateBlankDocument = { fmt -> viewModel.createBlankDocument(fmt) },
                             onOpenDocument = viewModel::openDocument,
                             onToggleFavorite = viewModel::toggleDocumentFavorite,
-                            onDeleteDocument = viewModel::deleteDocument
+                            onDeleteDocument = viewModel::deleteDocument,
+                            canvasNotebooks = canvasNotebooks,
+                            onCreateCanvasNotebook = canvasViewModel::createBlankNotebook,
+                            onImportPdfForCanvas = canvasViewModel::importPdfNotebook,
+                            onOpenCanvasNotebook = canvasViewModel::openNotebook,
+                            onRenameCanvasNotebook = canvasViewModel::renameNotebook,
+                            onDeleteCanvasNotebook = canvasViewModel::deleteNotebook
                         )
 
                         AppTab.NOTEBOOKS -> NotebooksScreen(

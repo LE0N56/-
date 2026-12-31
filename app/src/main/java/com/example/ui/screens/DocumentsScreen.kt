@@ -69,12 +69,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.model.CanvasNotebook
 import com.example.data.model.DocFilter
 import com.example.data.model.DocFormat
+import com.example.data.model.PaperTemplate
 import com.example.data.model.StudyDocumentRecord
 import com.example.data.model.formatBytesArabic
 import com.example.data.model.formatRelativeArabicDate
 import com.example.ui.UiState
+import com.example.ui.screens.canvas.CanvasLibrarySection
 import com.example.ui.theme.MidadTheme
 
 @Composable
@@ -121,7 +124,13 @@ fun DocumentsScreen(
     onCreateBlankDocument: (DocFormat) -> Unit,
     onOpenDocument: (StudyDocumentRecord) -> Unit,
     onToggleFavorite: (StudyDocumentRecord) -> Unit,
-    onDeleteDocument: (StudyDocumentRecord) -> Unit
+    onDeleteDocument: (StudyDocumentRecord) -> Unit,
+    canvasNotebooks: List<CanvasNotebook> = emptyList(),
+    onCreateCanvasNotebook: (String, String, PaperTemplate, String) -> Unit = { _, _, _, _ -> },
+    onImportPdfForCanvas: (Uri) -> Unit = {},
+    onOpenCanvasNotebook: (CanvasNotebook) -> Unit = {},
+    onRenameCanvasNotebook: (CanvasNotebook, String, String) -> Unit = { _, _, _ -> },
+    onDeleteCanvasNotebook: (CanvasNotebook) -> Unit = {}
 ) {
     val openDocLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -237,6 +246,19 @@ fun DocumentsScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
                 .testTag("docs_search_input")
+        )
+
+        Spacer(Modifier.height(10.dp))
+
+        // Goodnotes-style Canvas & PDF Annotation Notebooks Section
+        CanvasLibrarySection(
+            notebooks = canvasNotebooks,
+            searchQuery = searchQuery,
+            onCreateNotebook = onCreateCanvasNotebook,
+            onImportPdfForCanvas = onImportPdfForCanvas,
+            onOpenNotebook = onOpenCanvasNotebook,
+            onRenameNotebook = onRenameCanvasNotebook,
+            onDeleteNotebook = onDeleteCanvasNotebook
         )
 
         Spacer(Modifier.height(10.dp))

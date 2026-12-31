@@ -34,6 +34,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Draw
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FormatBold
 import androidx.compose.material.icons.outlined.FormatListBulleted
@@ -100,7 +101,8 @@ fun DocumentStudioScreen(
     onRunQuiz: (String, EditableDocumentContent, String) -> Unit,
     onRunCustomPrompt: (String, String, EditableDocumentContent, String) -> Unit,
     onRunOcrPdfPage: (Bitmap, Int, (String) -> Unit) -> Unit,
-    onResetAiState: () -> Unit
+    onResetAiState: () -> Unit,
+    onAnnotatePdf: (() -> Unit)? = null
 ) {
     val scope = rememberCoroutineScope()
     val ext = MidadTheme.extendedColors
@@ -224,6 +226,19 @@ fun DocumentStudioScreen(
                                 else stringResource(R.string.editor_saved),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    if (docFormat == DocFormat.PDF && onAnnotatePdf != null) {
+                        IconButton(
+                            onClick = onAnnotatePdf,
+                            modifier = Modifier.testTag("doc_annotate_pdf_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Draw,
+                                contentDescription = "رسم وتعليق على PDF",
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
