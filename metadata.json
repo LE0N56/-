@@ -1,0 +1,6 @@
+{
+  "name": "مداد",
+  "description": "تطبيق ملاحظات متقدم مع ذكاء اصطناعي داخلي للتلخيص والتحرير واستخراج المهام وتنظيم الأفكار مع مزامنة سحابية آمنة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

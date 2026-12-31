@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "Notebook": {
+      "title": "Notebook",
+      "description": "A user-owned folder/notebook for organizing notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Notebook display name (1 to 50 chars)."
+        },
+        "iconKey": {
+          "type": "string",
+          "enum": ["folder", "work", "personal", "ideas", "study", "journal", "travel"],
+          "description": "Icon identifier for the notebook."
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["teal", "amber", "sage", "slate", "rose", "indigo"],
+          "description": "Accent color identifier for the notebook."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "iconKey", "colorKey", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A user-owned rich note with optional checklist, tags, paper color, notebook reference, AI summary, and lifecycle flags.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Note title (up to 200 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Note body text in Markdown-lite format (up to 50000 chars)."
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Bounded list (max 100) of checklist maps with id, text, and checked boolean."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list (max 15) of string tag labels."
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["ivory", "sand", "sage", "mist", "rose", "lavender"],
+          "description": "Paper tint theme key."
+        },
+        "notebookId": {
+          "type": "string",
+          "description": "Optional notebook document ID or empty string."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned to the top."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the note is archived."
+        },
+        "trashed": {
+          "type": "boolean",
+          "description": "Whether the note is in the trash bin."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "Optional saved AI-generated summary (up to 4000 chars)."
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Computed word count for quick stats."
+        },
+        "reminderAtMillis": {
+          "type": "integer",
+          "description": "Optional reminder timestamp in epoch milliseconds, or 0 if unset."
+        },
+        "noteType": {
+          "type": "string",
+          "enum": ["text", "checklist"],
+          "description": "Primary editor mode of the note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "content",
+        "checklist",
+        "tags",
+        "colorKey",
+        "notebookId",
+        "pinned",
+        "archived",
+        "trashed",
+        "aiSummary",
+        "wordCount",
+        "reminderAtMillis",
+        "noteType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyDocument": {
+      "title": "StudyDocument",
+      "description": "Metadata and study notes for an imported or created PDF, Word, Excel, PowerPoint, or text study file. Large binary/structured content stays in app-private storage.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Document display title (1 to 200 chars)."
+        },
+        "format": {
+          "type": "string",
+          "enum": ["pdf", "docx", "xlsx", "csv", "pptx", "txt", "md", "html", "json", "xml", "rtf"],
+          "description": "Document format key."
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original or exported filename (up to 255 chars)."
+        },
+        "localStorageKey": {
+          "type": "string",
+          "description": "App-private storage identifier (up to 160 chars)."
+        },
+        "fileSizeBytes": {
+          "type": "integer",
+          "description": "Document file size in bytes."
+        },
+        "unitCount": {
+          "type": "integer",
+          "description": "Pages (PDF), sheets (Excel), slides (PPTX), or sections/paragraphs count."
+        },
+        "previewExcerpt": {
+          "type": "string",
+          "description": "Short extracted text excerpt (up to 1000 chars)."
+        },
+        "studyNotes": {
+          "type": "string",
+          "description": "Student companion study notes (up to 20000 chars)."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "Optional saved AI-generated summary (up to 4000 chars)."
+        },
+        "notebookId": {
+          "type": "string",
+          "description": "Optional linked notebook ID or empty string."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the document is starred as favorite."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "format",
+        "fileName",
+        "localStorageKey",
+        "fileSizeBytes",
+        "unitCount",
+        "previewExcerpt",
+        "studyNotes",
+        "aiSummary",
+        "notebookId",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notebooks/{notebookId}": {
+      "schema": { "$ref": "#/entities/Notebook" },
+      "description": "Per-user notebooks collection for categorizing notes."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Per-user notes collection storing text notes, checklists, tags, and saved AI summaries."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/StudyDocument" },
+      "description": "Per-user study documents index storing metadata, excerpts, companion notes, and AI summaries."
+    }
+  }
+}

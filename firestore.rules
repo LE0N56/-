@@ -1,0 +1,175 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation blueprint: Notebook
+    function isValidNotebook(data, ownerUid) {
+      return data.userId is string && data.userId == ownerUid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 50 &&
+             data.iconKey is string &&
+             data.iconKey in ['folder', 'work', 'personal', 'ideas', 'study', 'journal', 'travel'] &&
+             data.colorKey is string &&
+             data.colorKey in ['teal', 'amber', 'sage', 'slate', 'rose', 'indigo'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Validation blueprint: Note
+    function isValidNote(data, ownerUid) {
+      return data.userId is string && data.userId == ownerUid &&
+             data.title is string && data.title.size() <= 200 &&
+             data.content is string && data.content.size() <= 50000 &&
+             data.checklist is list && data.checklist.size() <= 100 &&
+             (data.checklist.size() == 0 || data.checklist[0] is map) &&
+             data.tags is list && data.tags.size() <= 15 &&
+             (data.tags.size() == 0 || data.tags[0] is string) &&
+             data.colorKey is string &&
+             data.colorKey in ['ivory', 'sand', 'sage', 'mist', 'rose', 'lavender'] &&
+             data.notebookId is string && data.notebookId.size() <= 128 &&
+             data.pinned is bool &&
+             data.archived is bool &&
+             data.trashed is bool &&
+             data.aiSummary is string && data.aiSummary.size() <= 4000 &&
+             data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 500000 &&
+             data.reminderAtMillis is int && data.reminderAtMillis >= 0 &&
+             data.noteType is string && data.noteType in ['text', 'checklist'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // User-scoped notebooks
+    match /users/{userId}/notebooks/{notebookId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(notebookId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(notebookId) &&
+                       incoming().keys().hasAll(['userId', 'name', 'iconKey', 'colorKey', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'iconKey', 'colorKey', 'createdAt', 'updatedAt']) &&
+                       isValidNotebook(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(notebookId) &&
+                       isValidNotebook(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'iconKey', 'colorKey', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(notebookId);
+    }
+
+    // User-scoped notes
+    match /users/{userId}/notes/{noteId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(noteId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'content', 'checklist', 'tags',
+                         'colorKey', 'notebookId', 'pinned', 'archived', 'trashed',
+                         'aiSummary', 'wordCount', 'reminderAtMillis', 'noteType',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'content', 'checklist', 'tags',
+                         'colorKey', 'notebookId', 'pinned', 'archived', 'trashed',
+                         'aiSummary', 'wordCount', 'reminderAtMillis', 'noteType',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidNote(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       isValidNote(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'content', 'checklist', 'tags',
+                         'colorKey', 'notebookId', 'pinned', 'archived', 'trashed',
+                         'aiSummary', 'wordCount', 'reminderAtMillis', 'noteType',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(noteId);
+    }
+
+    // Validation blueprint: StudyDocument
+    function isValidStudyDocument(data, ownerUid) {
+      return data.userId is string && data.userId == ownerUid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.format is string &&
+             data.format in ['pdf', 'docx', 'xlsx', 'csv', 'pptx', 'txt', 'md', 'html', 'json', 'xml', 'rtf'] &&
+             data.fileName is string && data.fileName.size() <= 255 &&
+             data.localStorageKey is string && data.localStorageKey.size() <= 160 &&
+             data.fileSizeBytes is int && data.fileSizeBytes >= 0 &&
+             data.unitCount is int && data.unitCount >= 0 && data.unitCount <= 100000 &&
+             data.previewExcerpt is string && data.previewExcerpt.size() <= 1000 &&
+             data.studyNotes is string && data.studyNotes.size() <= 20000 &&
+             data.aiSummary is string && data.aiSummary.size() <= 4000 &&
+             data.notebookId is string && data.notebookId.size() <= 128 &&
+             data.favorite is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // User-scoped study documents metadata
+    match /users/{userId}/documents/{docId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(docId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'format', 'fileName', 'localStorageKey',
+                         'fileSizeBytes', 'unitCount', 'previewExcerpt', 'studyNotes',
+                         'aiSummary', 'notebookId', 'favorite', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'format', 'fileName', 'localStorageKey',
+                         'fileSizeBytes', 'unitCount', 'previewExcerpt', 'studyNotes',
+                         'aiSummary', 'notebookId', 'favorite', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidStudyDocument(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       isValidStudyDocument(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'format', 'fileName', 'localStorageKey',
+                         'fileSizeBytes', 'unitCount', 'previewExcerpt', 'studyNotes',
+                         'aiSummary', 'notebookId', 'favorite', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(docId);
+    }
+  }
+}

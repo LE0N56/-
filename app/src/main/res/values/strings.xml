@@ -1,0 +1,216 @@
+<resources>
+    <string name="app_name">مداد</string>
+    <string name="app_tagline">مفكرتك الذكية لتنظيم الأفكار وصياغة المعرفة</string>
+
+    <!-- Navigation -->
+    <string name="nav_notes">الملاحظات</string>
+    <string name="nav_notebooks">الدفاتر</string>
+    <string name="nav_assistant">المساعد</string>
+    <string name="nav_account">الحساب</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">أهلاً بك في مداد</string>
+    <string name="auth_welcome_subtitle">اكتب بحرية، نظّم بذكاء، وحوّل أفكارك إلى خطط ومهام فورية مع ذكاء اصطناعي مدمج ومزامنة سحابية آمنة.</string>
+    <string name="auth_feature_ai">تلخيص، إعادة صياغة، واستخراج المهام بالذكاء الاصطناعي</string>
+    <string name="auth_feature_sync">مزامنة فورية وآمنة عبر جميع أجهزتك</string>
+    <string name="auth_feature_tools">قوائم مهام، إملاء صوتي، ومسح الصور ضوئياً</string>
+    <string name="auth_sign_in_google">المتابعة بحساب Google</string>
+    <string name="auth_signing_in">جارٍ تسجيل الدخول…</string>
+    <string name="auth_privacy_note">ملاحظاتك خاصة ومشفرة ومرتبطة بحسابك فقط.</string>
+
+    <!-- Notes List -->
+    <string name="search_notes_hint">ابحث في العناوين والمحتوى والوسوم…</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_pinned">المثبتة</string>
+    <string name="filter_checklists">قوائم المهام</string>
+    <string name="filter_reminders">التذكيرات</string>
+    <string name="filter_archive">الأرشيف</string>
+    <string name="filter_trash">السلة</string>
+    <string name="section_pinned">مثبتة</string>
+    <string name="section_others">ملاحظات أخرى</string>
+    <string name="fab_new_note">ملاحظة جديدة</string>
+    <string name="fab_text_note">ملاحظة نصية</string>
+    <string name="fab_checklist_note">قائمة مهام</string>
+    <string name="fab_scan_note">مسح صورة بالذكاء</string>
+    <string name="empty_notes_title">صفحتك البيضاء جاهزة</string>
+    <string name="empty_notes_subtitle">دوّن فكرة عابرة، خطط لمشروعك القادم، أو امسح صورة لتحويلها إلى ملاحظة منظمة.</string>
+    <string name="empty_search_title">لا توجد نتائج مطابقة</string>
+    <string name="empty_search_subtitle">جرّب كلمات بحث مختلفة أو امسح الفلاتر الحالية.</string>
+    <string name="empty_archive_title">الأرشيف فارغ</string>
+    <string name="empty_trash_title">سلة المهملات فارغة</string>
+    <string name="untitled_note">ملاحظة بلا عنوان</string>
+    <string name="ai_summary_badge">ملخص ذكي</string>
+    <string name="clear_filters">مسح الفلاتر</string>
+
+    <!-- Editor -->
+    <string name="editor_title_hint">عنوان الملاحظة…</string>
+    <string name="editor_body_hint">ابدأ الكتابة هنا… يمكنك استخدام التنسيق أو أدوات الذكاء الاصطناعي.</string>
+    <string name="editor_checklist_hint">إضافة مهمة جديدة…</string>
+    <string name="editor_add_task">إضافة مهمة</string>
+    <string name="editor_saving">جارٍ الحفظ…</string>
+    <string name="editor_saved">تم الحفظ</string>
+    <string name="editor_preview">معاينة</string>
+    <string name="editor_edit">تحرير</string>
+    <string name="editor_ai_button">ذكاء</string>
+    <string name="editor_words_count">%1$d كلمة</string>
+    <string name="editor_read_time">%1$d د قراءة</string>
+    <string name="editor_tags_label">الوسوم</string>
+    <string name="editor_add_tag">إضافة وسم…</string>
+    <string name="editor_notebook_label">الدفتر</string>
+    <string name="editor_no_notebook">بدون دفتر</string>
+    <string name="editor_paper_color">لون الورقة</string>
+    <string name="editor_reminder">تذكير</string>
+    <string name="editor_clear_reminder">إلغاء التذكير</string>
+    <string name="editor_pin">تثبيت</string>
+    <string name="editor_unpin">إلغاء التثبيت</string>
+    <string name="editor_archive">أرشفة</string>
+    <string name="editor_unarchive">استعادة من الأرشيف</string>
+    <string name="editor_move_trash">نقل إلى السلة</string>
+    <string name="editor_restore">استعادة الملاحظة</string>
+    <string name="editor_delete_forever">حذف نهائي</string>
+    <string name="editor_share">مشاركة</string>
+    <string name="editor_listen">قراءة صوتية</string>
+    <string name="editor_stop_listen">إيقاف القراءة</string>
+    <string name="editor_dictate">إملاء صوتي</string>
+    <string name="editor_scan_image">استخراج نص من صورة</string>
+    <string name="editor_undo">تراجع</string>
+    <string name="editor_redo">إعادة</string>
+    <string name="editor_delete_confirm_title">حذف الملاحظة نهائياً؟</string>
+    <string name="editor_delete_confirm_body">لا يمكن التراجع عن هذا الإجراء وسيتم حذف الملاحظة من جميع أجهزتك.</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="copied_snackbar">تم النسخ إلى الحافظة</string>
+    <string name="speech_not_available">ميزة الإملاء الصوتي غير متاحة على هذا الجهاز</string>
+    <string name="tts_not_available">ميزة القراءة الصوتية العربية غير متوفرة حالياً</string>
+
+    <!-- AI Sheet -->
+    <string name="ai_sheet_title">استوديو مداد الذكي</string>
+    <string name="ai_sheet_subtitle">اختر إجراءً لتحسين ملاحظتك أو اكتب طلبك الخاص</string>
+    <string name="ai_action_summarize">تلخيص ذكي</string>
+    <string name="ai_action_polish">تحسين الصياغة</string>
+    <string name="ai_action_tasks">استخراج المهام</string>
+    <string name="ai_action_expand">تطوير الفكرة</string>
+    <string name="ai_action_tone_formal">نبرة رسمية</string>
+    <string name="ai_action_tone_concise">اختصار مركّز</string>
+    <string name="ai_action_translate_en">ترجمة للإنجليزية</string>
+    <string name="ai_action_translate_ar">ترجمة للعربية</string>
+    <string name="ai_action_auto_meta">عنوان ووسوم تلقائية</string>
+    <string name="ai_action_scan">تحليل صورة</string>
+    <string name="ai_custom_prompt_hint">اطلب من الذكاء أي تعديل أو فكرة عن هذه الملاحظة…</string>
+    <string name="ai_apply_insert">إدراج في الأسفل</string>
+    <string name="ai_apply_replace">استبدال النص</string>
+    <string name="ai_apply_summary">حفظ كملخص</string>
+    <string name="ai_apply_tasks">إضافة إلى قائمة المهام</string>
+    <string name="ai_apply_meta">تطبيق العنوان والوسوم</string>
+    <string name="ai_thinking">يفكّر مداد الآن…</string>
+
+    <!-- Notebooks -->
+    <string name="notebooks_title">دفاتر الملاحظات</string>
+    <string name="notebooks_subtitle">نظّم ملاحظاتك في مجموعات موضوعية أنيقة</string>
+    <string name="notebook_new">دفتر جديد</string>
+    <string name="notebook_edit">تعديل الدفتر</string>
+    <string name="notebook_name_hint">اسم الدفتر (مثل: العمل، الدراسة، أفكار)</string>
+    <string name="notebook_empty_title">لا توجد دفاتر بعد</string>
+    <string name="notebook_empty_subtitle">أنشئ دفتراً لتجميع ملاحظاتك المترابطة بسهولة.</string>
+    <string name="notebook_notes_count">%1$d ملاحظة</string>
+    <string name="notebook_delete_confirm">حذف الدفتر؟ ستبقى الملاحظات بداخله محفوظة بدون دفتر.</string>
+
+    <!-- Assistant Chat -->
+    <string name="assistant_title">مساعد مداد الذكي</string>
+    <string name="assistant_subtitle">اسأل عن ملاحظاتك، لخّص أفكارك، أو خطّط ليومك</string>
+    <string name="assistant_input_hint">اكتب سؤالك أو طلبك هنا…</string>
+    <string name="assistant_save_note">حفظ كملاحظة</string>
+    <string name="assistant_clear_chat">محادثة جديدة</string>
+    <string name="assistant_saved_note">تم حفظ الرد كملاحظة جديدة</string>
+    <string name="assistant_prompt_1">لخّص أهم أفكار ملاحظاتي الحالية</string>
+    <string name="assistant_prompt_2">ما المهام غير المكتملة في ملاحظاتي؟</string>
+    <string name="assistant_prompt_3">اقترح خطة أسبوعية منظمّة بناءً على ملاحظاتي</string>
+    <string name="assistant_prompt_4">استخرج روابط وأفكار جديدة من ما كتبته</string>
+
+    <!-- Account & Settings -->
+    <string name="account_title">الحساب والإعدادات</string>
+    <string name="account_sync_active">المزامنة السحابية مفعّلة</string>
+    <string name="stats_notes">ملاحظة</string>
+    <string name="stats_words">كلمة مكتوبة</string>
+    <string name="stats_tasks_done">مهمة منجزة</string>
+    <string name="stats_ai_summaries">ملخص ذكي</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="theme_system">تلقائي</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_view_mode">طريقة العرض الافتراضية</string>
+    <string name="view_grid">شبكة</string>
+    <string name="view_list">قائمة</string>
+    <string name="settings_quick_access">وصول سريع</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="sign_out_confirm_title">تسجيل الخروج؟</string>
+    <string name="sign_out_confirm_body">تأكد من حفظ جميع تعديلاتك؛ ستبقى ملاحظاتك محفوظة في حسابك.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_back">رجوع</string>
+    <string name="cd_search">بحث</string>
+    <string name="cd_clear">مسح</string>
+    <string name="cd_toggle_view">تبديل طريقة العرض</string>
+    <string name="cd_send">إرسال</string>
+    <string name="cd_more_options">خيارات إضافية</string>
+    <string name="cd_auth_hero">رسم توضيحي لدفتر ملاحظات وقلم حبر مع شرارات ضوء</string>
+    <string name="cd_empty_notes">رسم توضيحي لورقة ملاحظات فارغة</string>
+    <string name="cd_user_avatar">صورة الحساب الشخصي</string>
+    <string name="cd_notebook_color">اختيار لون الدفتر</string>
+    <string name="cd_notebook_icon">اختيار أيقونة الدفتر</string>
+    <string name="cd_remove_tag">إزالة الوسم</string>
+    <string name="cd_delete_item">حذف العنصر</string>
+    <string name="cd_move_up">تحريك للأعلى</string>
+    <string name="cd_move_down">تحريك للأسفل</string>
+
+    <!-- Study Documents Library -->
+    <string name="nav_documents">الملفات</string>
+    <string name="docs_title">المكتبة الدراسية</string>
+    <string name="docs_subtitle">اقرأ وحرّر PDF وWord وExcel وPowerPoint بسهولة</string>
+    <string name="docs_import">استيراد ملف</string>
+    <string name="docs_importing">جارٍ تحليل الملف…</string>
+    <string name="docs_empty_title">مكتبتك الدراسية فارغة</string>
+    <string name="docs_empty_subtitle">استورد ملفات PDF أو Word أو Excel أو PowerPoint أو أنشئ مستنداً جديداً للمذاكرة والتحرير.</string>
+    <string name="docs_new_word">مستند Word</string>
+    <string name="docs_new_excel">جدول Excel</string>
+    <string name="docs_new_pptx">عرض شرائح</string>
+    <string name="docs_export">تصدير</string>
+    <string name="docs_export_pdf">تصدير كـ PDF</string>
+    <string name="docs_export_docx">تصدير كـ Word (.docx)</string>
+    <string name="docs_export_xlsx">تصدير كـ Excel (.xlsx)</string>
+    <string name="docs_export_pptx">تصدير كـ PowerPoint (.pptx)</string>
+    <string name="docs_export_csv">تصدير كـ CSV</string>
+    <string name="docs_export_txt">تصدير كـ نص (.txt)</string>
+    <string name="docs_export_md">تصدير كـ Markdown (.md)</string>
+    <string name="docs_save_to_notes">نسخ إلى الملاحظات</string>
+    <string name="docs_saved_to_notes">تم إنشاء ملاحظة من هذا المستند</string>
+    <string name="docs_exported_ok">تم تصدير الملف بنجاح</string>
+    <string name="docs_ai_study">أدوات المذاكرة</string>
+    <string name="docs_ocr_page">استخراج نص هذه الصفحة</string>
+    <string name="docs_study_notes">ملاحظاتي على المستند</string>
+    <string name="docs_quiz_title">اختبار ومراجعة ذكية</string>
+    <string name="docs_flashcards_title">بطاقات الحفظ</string>
+    <string name="docs_key_terms">المصطلحات والتعاريف</string>
+    <string name="docs_summarize_doc">تلخيص المستند</string>
+    <string name="docs_explain_data">تحليل وشرح البيانات</string>
+    <string name="docs_sheet_add">ورقة جديدة</string>
+    <string name="docs_row_add">إضافة صف</string>
+    <string name="docs_col_add">إضافة عمود</string>
+    <string name="docs_slide_add">شريحة جديدة</string>
+    <string name="docs_slide_duplicate">تكرار</string>
+    <string name="docs_speaker_notes">ملاحظات المحاضر / الشرح</string>
+    <string name="docs_delete_confirm_title">حذف المستند نهائياً؟</string>
+    <string name="docs_delete_confirm_body">سيتم حذف هذا الملف من مكتبتك الدراسية على الجهاز.</string>
+    <string name="docs_legacy_warning">هذا ملف Office قديم (97–2003). يرجى حفظه بصيغة حديثة (.docx / .xlsx / .pptx / .pdf) للقراءة والتحرير الكامل.</string>
+    <string name="docs_pdf_missing">الملف الأصلي غير متاح محلياً على هذا الجهاز.</string>
+    <string name="docs_favorite">مفضلة</string>
+    <string name="docs_filter_all">الكل</string>
+    <string name="docs_filter_favorites">المفضلة</string>
+    <string name="docs_filter_texts">نصوص</string>
+</resources>
